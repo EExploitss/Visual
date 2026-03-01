@@ -1,0 +1,60 @@
+local TweenService = game:GetService("TweenService")
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui", playerGui)
+
+-- Create Main Frame
+local frame = Instance.new("Frame", screenGui)
+frame.Size = UDim2.new(0, 180, 0, 120) -- Made smaller
+frame.Position = UDim2.new(0.5, -90, 0.5, -60)
+frame.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Draggable = true 
+
+-- Add Rounding
+local corner = Instance.new("UICorner", frame)
+corner.CornerRadius = UDim.new(0, 12)
+
+-- Title Label
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1, 0, 0, 40)
+title.Text = "Insta Grab"
+title.TextColor3 = Color3.fromRGB(0, 150, 255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 16
+title.BackgroundTransparency = 1
+
+-- Action Button
+local btn = Instance.new("TextButton", frame)
+btn.Size = UDim2.new(0.8, 0, 0, 40)
+btn.Position = UDim2.new(0.1, 0, 0.5, 0)
+btn.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+btn.Text = "Insta Grab" -- Updated text
+btn.TextColor3 = Color3.new(1, 1, 1)
+btn.Font = Enum.Font.GothamSemibold
+btn.BorderSizePixel = 0
+
+-- Add Button Rounding and Stroke
+local btnCorner = Instance.new("UICorner", btn)
+btnCorner.CornerRadius = UDim.new(0, 8)
+local stroke = Instance.new("UIStroke", btn)
+stroke.Color = Color3.fromRGB(0, 200, 255)
+stroke.Thickness = 2
+
+-- Tweening logic
+local function animateButton(button)
+    local info = TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+    local shrink = TweenService:Create(button, info, {Size = UDim2.new(0.75, 0, 0, 35)})
+    local grow = TweenService:Create(button, info, {Size = UDim2.new(0.8, 0, 0, 40)})
+    
+    shrink:Play()
+    shrink.Completed:Wait()
+    grow:Play()
+end
+
+btn.MouseButton1Click:Connect(function()
+    animateButton(btn)
+end)
